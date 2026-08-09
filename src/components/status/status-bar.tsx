@@ -19,7 +19,10 @@ function loadSeen(): Set<string> {
 
 function saveSeen(ids: Set<string>) {
   try {
-    localStorage.setItem("sa-status-seen", JSON.stringify([...ids]));
+    localStorage.setItem(
+      "sa-status-seen",
+      JSON.stringify(Array.from(ids))
+    );
   } catch {
     /* ignore */
   }
