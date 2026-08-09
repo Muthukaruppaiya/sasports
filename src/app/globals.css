@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sky: #4db8e8;
+  --sky-light: #7cccf0;
+  --sky-dark: #2b9fd4;
+  --navy: #0d2b5c;
+  --navy-mid: #1a3a6b;
+  --blue-mid: #2b7bbf;
+  --ice: #f3f9fc;
+  --white: #ffffff;
+  --ball-red: #d32f2f;
+  --bat-orange: #ff8a1f;
+  --ink: #0d1b2a;
+  --muted: #5a6b7d;
+  --background: #f3f9fc;
+  --foreground: #0d1b2a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .sky-mesh {
+    background-color: #eaf6fc;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(77, 184, 232, 0.35), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 90% 10%, rgba(43, 123, 191, 0.22), transparent 50%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(13, 43, 92, 0.12), transparent 55%);
+  }
+
+  .athletic-stripes {
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 10px,
+      rgba(13, 43, 92, 0.06) 10px,
+      rgba(13, 43, 92, 0.06) 12px
+    );
+  }
+
+  .hero-glow-ring {
+    box-shadow:
+      0 0 0 3px rgba(255, 138, 31, 0.35),
+      0 0 0 6px rgba(211, 47, 47, 0.18),
+      0 0 40px rgba(77, 184, 232, 0.45);
+  }
+
+  .product-stage {
+    background:
+      radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.95), transparent 55%),
+      linear-gradient(180deg, #e8f5fb 0%, #d4ebf7 55%, #c5e4f4 100%);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(77, 184, 232, 0.55) transparent;
+  }
+
+  .marquee-track {
+    animation: marquee 28s linear infinite;
+  }
+
+  .athletic-stripes-light {
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 6px,
+      rgba(255, 255, 255, 0.22) 6px,
+      rgba(255, 255, 255, 0.22) 8px
+    );
+  }
+
+  .price-ticket {
+    clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%);
+  }
+
+  .action-cut {
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+  }
+
+  .action-cut-buy {
+    clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+  }
+
+  .animate-status-pulse {
+    animation: status-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.35);
+  }
+  50% {
+    filter: brightness(1.08);
+    box-shadow: 0 0 0 4px rgba(37, 211, 102, 0);
+  }
+}
+
+@layer base {
+  *:focus-visible {
+    outline: 2px solid #4db8e8;
+    outline-offset: 2px;
+  }
+}
