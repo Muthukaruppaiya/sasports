@@ -91,7 +91,7 @@ export function Footer() {
         </div>
       </div>
       <div className="relative border-t border-white/10 py-4 text-center text-xs text-white/40">
-        © {new Date().getFullYear()} SA Sports. Range of Cricket.
+        © {new Date().getFullYear()} SA Sports. All rights reserved.
       </div>
     </footer>
   );

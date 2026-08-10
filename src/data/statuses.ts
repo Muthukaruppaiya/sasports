@@ -9,14 +9,11 @@ export type StatusItem = {
   ctaHref?: string;
 };
 
-/**
- * WhatsApp-style status stories — admin can later manage this list.
- */
 export const statuses: StatusItem[] = [
   {
     id: "status-new-stock",
     title: "New Stock",
-    subtitle: "Fresh willow drops",
+    subtitle: "Latest cricket bats",
     thumb: "/images/products/english-willow-bat.png",
     video: "/videos/stadium.mp4",
     durationMs: 8000,
@@ -26,7 +23,7 @@ export const statuses: StatusItem[] = [
   {
     id: "status-pads",
     title: "Pads",
-    subtitle: "Match-day protection",
+    subtitle: "Protection range",
     thumb: "/images/categories/pads.png",
     video: "/videos/stadium.mp4",
     durationMs: 8000,
@@ -36,7 +33,7 @@ export const statuses: StatusItem[] = [
   {
     id: "status-gloves",
     title: "Gloves",
-    subtitle: "Grip that lasts",
+    subtitle: "Batting gloves",
     thumb: "/images/categories/gloves.png",
     video: "/videos/stadium.mp4",
     durationMs: 8000,
@@ -46,7 +43,7 @@ export const statuses: StatusItem[] = [
   {
     id: "status-shoes",
     title: "Shoes",
-    subtitle: "Spikes & turf",
+    subtitle: "Cricket footwear",
     thumb: "/images/categories/shoes.png",
     video: "/videos/stadium.mp4",
     durationMs: 8000,
@@ -56,7 +53,7 @@ export const statuses: StatusItem[] = [
   {
     id: "status-engraving",
     title: "Engraving",
-    subtitle: "Make it yours",
+    subtitle: "Custom bat marks",
     thumb: "/images/categories/engraving.png",
     video: "/videos/stadium.mp4",
     durationMs: 8000,
@@ -66,7 +63,7 @@ export const statuses: StatusItem[] = [
   {
     id: "status-jerseys",
     title: "Jerseys",
-    subtitle: "Team kits ready",
+    subtitle: "Team printing",
     thumb: "/images/categories/jerseys.png",
     video: "/videos/stadium.mp4",
     durationMs: 8000,

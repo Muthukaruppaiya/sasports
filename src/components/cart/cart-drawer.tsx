@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCart } from "./cart-provider";
+import { useCheckout } from "@/components/checkout/checkout-provider";
 import {
   Sheet,
   SheetContent,
@@ -11,21 +13,20 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { ProductImage } from "@/components/ui/product-placeholder";
-import { cartWhatsAppMessage, whatsappLink } from "@/lib/whatsapp";
+import { formatINR, getUnitPrice, calcOrderTotals } from "@/lib/pricing";
 
 export function CartDrawer() {
+  const router = useRouter();
   const { items, isOpen, closeCart, removeItem, updateQuantity, clearCart } =
     useCart();
+  const { startCheckout } = useCheckout();
+  const { total } = calcOrderTotals(items);
 
-  const checkoutHref = whatsappLink(
-    cartWhatsAppMessage(
-      items.map((i) => ({
-        name: i.product.name,
-        quantity: i.quantity,
-        size: i.size,
-      }))
-    )
-  );
+  const goCheckout = () => {
+    startCheckout(items, { clearCartOnSuccess: true });
+    closeCart();
+    router.push("/checkout");
+  };
 
   return (
     <Sheet open={isOpen} onOpenChange={(open) => !open && closeCart()}>
@@ -33,7 +34,7 @@ export function CartDrawer() {
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2 text-navy">
             <ShoppingBag className="h-5 w-5 text-sky-dark" />
-            Your Kit Bag
+            Your Bag
           </SheetTitle>
         </SheetHeader>
 
@@ -70,8 +71,8 @@ export function CartDrawer() {
                       {item.size && (
                         <p className="text-xs text-muted">Size: {item.size}</p>
                       )}
-                      <p className="mt-1 text-xs font-medium text-ball-red">
-                        Price on request
+                      <p className="mt-1 text-sm font-bold text-navy">
+                        {formatINR(getUnitPrice(item.product))}
                       </p>
                       <div className="mt-2 flex items-center gap-2">
                         <button
@@ -122,25 +123,17 @@ export function CartDrawer() {
               </ul>
 
               <div className="space-y-3 border-t border-sky/15 pt-4">
-                <a
-                  href={checkoutHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative flex min-h-[52px] w-full items-center justify-center gap-2 overflow-hidden border-[3px] border-navy bg-gradient-to-r from-sky via-sky-dark to-navy text-white shadow-[4px_4px_0_0_#FF8A1F] transition hover:brightness-110"
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-muted">Estimated total</span>
+                  <span className="font-bold text-navy">{formatINR(total)}</span>
+                </div>
+                <Button
+                  type="button"
+                  size="lg"
+                  className="w-full"
+                  onClick={goCheckout}
                 >
-                  <span className="pointer-events-none absolute inset-0 athletic-stripes-light opacity-30" />
-                  <span className="relative font-display text-lg tracking-[0.16em]">
-                    BUY NOW
-                  </span>
-                </a>
-                <Button asChild variant="whatsapp" size="lg" className="w-full rounded-none font-display tracking-[0.12em]">
-                  <a
-                    href={checkoutHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    WHATSAPP CHECKOUT
-                  </a>
+                  Checkout
                 </Button>
                 <Button variant="ghost" className="w-full" onClick={clearCart}>
                   Clear bag

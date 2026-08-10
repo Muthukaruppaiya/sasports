@@ -76,9 +76,6 @@ export function StatusBar() {
                     sizes="64px"
                   />
                 </span>
-                <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[#25D366] text-[11px] font-black text-white">
-                  +
-                </span>
               </span>
               <span className="w-full truncate text-center text-[11px] font-semibold text-navy">
                 SA Sports

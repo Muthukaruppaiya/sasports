@@ -14,7 +14,7 @@ export function AnnouncementBar() {
           rel="noopener noreferrer"
           className="hidden shrink-0 rounded-full bg-sky px-3 py-1 text-[10px] font-bold tracking-wider text-white hover:bg-sky-light sm:inline-flex"
         >
-          Chat Now
+          WhatsApp
         </Link>
       </div>
     </div>

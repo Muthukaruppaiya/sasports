@@ -4,11 +4,16 @@ import { motion } from "framer-motion";
 import {
   Globe2,
   Layers,
-  MessageCircle,
+  CreditCard,
   Sparkles,
   Shirt,
   Trophy,
 } from "lucide-react";
+import {
+  RevealHeading,
+  staggerContainer,
+  staggerItem,
+} from "@/components/motion/reveal";
 
 const items = [
   {
@@ -19,7 +24,7 @@ const items = [
   {
     icon: Globe2,
     title: "Worldwide Shipping",
-    copy: "From local nets to global deliveries — we ship.",
+    copy: "From local nets to international deliveries.",
   },
   {
     icon: Layers,
@@ -37,32 +42,30 @@ const items = [
     copy: "Team kits and printing ready for match day.",
   },
   {
-    icon: MessageCircle,
-    title: "Easy WhatsApp Ordering",
-    copy: "Skip the checkout maze. Message us and kit up fast.",
+    icon: CreditCard,
+    title: "Secure Online Checkout",
+    copy: "Order online with summary, payment, and confirmation.",
   },
 ];
 
 export function WhyChooseUs() {
   return (
-    <section className="sky-mesh py-16 sm:py-20">
+    <section className="sky-mesh py-14 sm:py-20">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-sky-dark">
-            Trusted by Cricketers
-          </p>
-          <h2 className="mt-2 font-display text-4xl tracking-wide text-navy md:text-5xl">
-            Why Choose Us
-          </h2>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, i) => (
+        <RevealHeading title="Why Choose Us" />
+        <motion.div
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-40px" }}
+        >
+          {items.map((item) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
+              variants={staggerItem}
+              whileHover={{ y: -6, scale: 1.01 }}
+              transition={{ type: "spring", stiffness: 320, damping: 24 }}
               className="rounded-2xl border border-sky/15 bg-white/90 p-6 shadow-soft backdrop-blur"
             >
               <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-sky/15 text-sky-dark">
@@ -74,7 +77,7 @@ export function WhyChooseUs() {
               <p className="mt-2 text-sm text-muted">{item.copy}</p>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

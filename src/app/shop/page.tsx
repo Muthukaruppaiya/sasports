@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ShopCatalog } from "@/components/shop/shop-catalog";
+import { PageHero, PageSection } from "@/components/layout/page-hero";
 import {
   getAllActiveProducts,
   getAllBrandsFromProducts,
@@ -7,7 +8,8 @@ import {
 
 export const metadata: Metadata = {
   title: "Shop",
-  description: "Browse the full SA Sports cricket range — bats, pads, gloves, shoes and more.",
+  description:
+    "Browse the full SA Sports cricket range — bats, pads, gloves, shoes and more.",
 };
 
 export default function ShopPage() {
@@ -18,15 +20,20 @@ export default function ShopPage() {
   ).sort();
 
   return (
-    <div className="bg-ice py-10">
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+    <div className="bg-ice">
+      <PageHero
+        title="Shop"
+        subtitle="Browse bats, pads, gloves, shoes and more from leading cricket brands."
+      />
+      <PageSection>
         <ShopCatalog
           products={list}
           brands={brands}
           subCategories={subCategories}
-          title="Shop All"
+          title="All Products"
+          hideTitle
         />
-      </div>
+      </PageSection>
     </div>
   );
 }

@@ -10,10 +10,14 @@ export const metadata: Metadata = {
 export default function JerseysPage() {
   return (
     <ServicePage
-      eyebrow="Team Kits"
       title="Team Jerseys & Custom Printing"
-      subtitle="Customised team jerseys for clubs, schools, and weekend warriors. Tell us the squad — we'll kit you out."
+      subtitle="Customised team jerseys for clubs, schools, and weekend sides. Share your squad details and we will kit you out."
       galleryLabel="Team Jersey"
+      galleryImages={[
+        "/images/categories/jerseys.png",
+        "/images/categories/jerseys.png",
+        "/images/categories/jerseys.png",
+      ]}
       ctaMessage="Hi SA Sports! I'd like to enquire about custom team jerseys / printing."
       steps={[
         {
@@ -29,7 +33,7 @@ export default function JerseysPage() {
           copy: "Custom printing handled with match-day durability in mind.",
         },
         {
-          title: "Collect / ship",
+          title: "Collect or ship",
           copy: "Ready for the season — pickup or worldwide shipping.",
         },
       ]}

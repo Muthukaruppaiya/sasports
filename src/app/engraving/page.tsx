@@ -10,14 +10,13 @@ export const metadata: Metadata = {
 export default function EngravingPage() {
   return (
     <ServicePage
-      eyebrow="Signature Service"
       title="Custom Bat Engraving"
-      subtitle="Make your willow unmistakable. Laser engraving for names, numbers, crests, and match-day marks."
+      subtitle="Make your willow unmistakable with laser engraving for names, numbers, crests, and personal marks."
       galleryLabel="Engraved Bat"
       galleryImages={[
         "/images/products/english-willow-bat.png",
         "/images/products/nb-dc-6001-bat.png",
-        "/images/products/english-willow-bat.png",
+        "/images/categories/engraving.png",
       ]}
       ctaMessage="Hi SA Sports! I'd like to enquire about custom bat engraving."
       steps={[
@@ -34,8 +33,8 @@ export default function EngravingPage() {
           copy: "Our team laser-engraves your mark with clean, lasting detail.",
         },
         {
-          title: "Collect / ship",
-          copy: "Pickup locally or worldwide shipping — your call.",
+          title: "Collect or ship",
+          copy: "Pickup locally or arrange worldwide shipping.",
         },
       ]}
     />

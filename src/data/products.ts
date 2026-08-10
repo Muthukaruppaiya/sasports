@@ -9,8 +9,8 @@ export type Product = {
   subCategory?: string;
   description: string;
   featured?: boolean;
-  priceOnRequest: true;
-  price?: number | null;
+  priceOnRequest?: boolean;
+  price: number;
   stockStatus: "in_stock" | "low" | "on_request";
   active: boolean;
   sizes?: string[];
@@ -30,7 +30,7 @@ export const products: Product[] = [
     description:
       "Match-ready English willow bat from our specialist range. The bat chooses you — come feel the pickup in-store or order via WhatsApp.",
     featured: true,
-    priceOnRequest: true,    price: null,    stockStatus: "on_request",    active: true,    sizes: ["Short Handle", "Long Handle", "Junior"],
+    priceOnRequest: false, price: 12500,    stockStatus: "on_request",    active: true,    sizes: ["Short Handle", "Long Handle", "Junior"],
     imageLabel: "English Willow Bat",
     image: "/images/products/english-willow-bat.png",
   },
@@ -44,7 +44,7 @@ export const products: Product[] = [
     description:
       "New Balance DC 6001 — profile and balance tuned for attacking stroke play. New stock alert: enquire for available grades.",
     featured: true,
-    priceOnRequest: true,    price: null,    stockStatus: "on_request",    active: true,    sizes: ["SH", "LH"],
+    priceOnRequest: false, price: 18999,    stockStatus: "on_request",    active: true,    sizes: ["SH", "LH"],
     imageLabel: "NB DC 6001",
     image: "/images/products/nb-dc-6001-bat.png",
   },
@@ -58,7 +58,7 @@ export const products: Product[] = [
     description:
       "MRF batting pads with classic protection and a clean match look. Trusted by cricketers worldwide.",
     featured: true,
-    priceOnRequest: true,    price: null,    stockStatus: "on_request",    active: true,    sizes: ["Men's", "Youth", "Boys"],
+    priceOnRequest: false, price: 4499,    stockStatus: "on_request",    active: true,    sizes: ["Men's", "Youth", "Boys"],
     imageLabel: "MRF Pads",
     image: "/images/products/mrf-batting-pads.png",
   },
@@ -72,7 +72,7 @@ export const products: Product[] = [
     description:
       "Gray-Nicolls Super Test pads — premium protection with a classic Test-match silhouette.",
     featured: true,
-    priceOnRequest: true,    price: null,    stockStatus: "on_request",    active: true,    sizes: ["Men's", "Youth"],
+    priceOnRequest: false, price: 6999,    stockStatus: "on_request",    active: true,    sizes: ["Men's", "Youth"],
     imageLabel: "GN Super Test",
     image: "/images/products/gn-super-test-pads.png",
   },
@@ -86,7 +86,7 @@ export const products: Product[] = [
     description:
       "SS Camo batting gloves — bold look, secure grip, and solid finger protection for the middle order.",
     featured: true,
-    priceOnRequest: true,    price: null,    stockStatus: "on_request",    active: true,    sizes: ["Adult", "Youth"],
+    priceOnRequest: false, price: 3499,    stockStatus: "on_request",    active: true,    sizes: ["Adult", "Youth"],
     imageLabel: "SS Camo Gloves",
     image: "/images/products/ss-camo-gloves.png",
   },
@@ -100,7 +100,7 @@ export const products: Product[] = [
     description:
       "High-visibility SS orange and white batting gloves built for nets and match days.",
     featured: false,
-    priceOnRequest: true,    price: null,    stockStatus: "on_request",    active: true,    sizes: ["Adult", "Youth"],
+    priceOnRequest: false, price: 2999,    stockStatus: "on_request",    active: true,    sizes: ["Adult", "Youth"],
     imageLabel: "SS Orange Gloves",
     image: "/images/products/ss-orange-gloves.png",
   },
@@ -114,7 +114,7 @@ export const products: Product[] = [
     description:
       "DSC batting gloves with modern multi-section protection and a soft palm feel.",
     featured: true,
-    priceOnRequest: true,    price: null,    stockStatus: "on_request",    active: true,    sizes: ["Adult", "Youth"],
+    priceOnRequest: false, price: 3799,    stockStatus: "on_request",    active: true,    sizes: ["Adult", "Youth"],
     imageLabel: "DSC Gloves",
     image: "/images/products/dsc-gloves.png",
   },
@@ -128,7 +128,7 @@ export const products: Product[] = [
     description:
       "Tournament-grade blue wicket-keeping gloves — catch with confidence behind the stumps.",
     featured: true,
-    priceOnRequest: true,    price: null,    stockStatus: "on_request",    active: true,    sizes: ["Adult", "Youth"],
+    priceOnRequest: false, price: 4299,    stockStatus: "on_request",    active: true,    sizes: ["Adult", "Youth"],
     imageLabel: "WK Gloves Blue",
     image: "/images/products/wk-gloves-blue.png",
   },
@@ -142,7 +142,7 @@ export const products: Product[] = [
     description:
       "SG thigh pad for reliable impact protection when facing the quicks.",
     featured: false,
-    priceOnRequest: true,    price: null,    stockStatus: "on_request",    active: true,    sizes: ["One Size", "Youth"],
+    priceOnRequest: false, price: 1499,    stockStatus: "on_request",    active: true,    sizes: ["One Size", "Youth"],
     imageLabel: "SG Thigh Pad",
     image: "/images/products/sg-thigh-pad.png",
   },
@@ -156,7 +156,7 @@ export const products: Product[] = [
     description:
       "SS arm guard — lightweight coverage for the bottom hand when the ball is climbing.",
     featured: false,
-    priceOnRequest: true,    price: null,    stockStatus: "on_request",    active: true,    sizes: ["Adult", "Youth"],
+    priceOnRequest: false, price: 999,    stockStatus: "on_request",    active: true,    sizes: ["Adult", "Youth"],
     imageLabel: "SS Arm Guard",
     image: "/images/products/ss-arm-guard.png",
   },
@@ -170,7 +170,7 @@ export const products: Product[] = [
     description:
       "Adidas cricket shoes for grip, support, and all-day comfort on turf and nets.",
     featured: true,
-    priceOnRequest: true,    price: null,    stockStatus: "on_request",    active: true,    sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11"],
+    priceOnRequest: false, price: 7999,    stockStatus: "on_request",    active: true,    sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11"],
     imageLabel: "Adidas Shoes",
     image: "/images/products/adidas-cricket-shoes.png",
   },
@@ -184,7 +184,7 @@ export const products: Product[] = [
     description:
       "Mini cricket gift set — a ready-to-gift starter pack for young players and fans.",
     featured: true,
-    priceOnRequest: true,    price: null,    stockStatus: "on_request",    active: true,    sizes: ["Kids"],
+    priceOnRequest: false, price: 2499,    stockStatus: "on_request",    active: true,    sizes: ["Kids"],
     imageLabel: "Mini Gift Set",
     image: "/images/products/mini-gift-set.png",
   },

@@ -20,8 +20,8 @@ export const siteConfig = {
   },
   commerce: {
     currency: "INR",
-    priceMode: "on_request" as const,
-    checkoutMode: "whatsapp" as const,
+    priceMode: "catalog" as const,
+    checkoutMode: "online" as const,
     enableCart: true,
     enableBuyNow: true,
   },
@@ -33,7 +33,7 @@ export const siteConfig = {
       "https://videos.pexels.com/video-files/18042828/18042828-sd_640_360_30fps.mp4",
   },
   announcement:
-    "New Stock Alert · English Willow Specialists · Order on WhatsApp",
+    "English Willow Specialists · Worldwide Shipping · Secure Online Checkout",
 } as const;
 
 export type SiteConfig = typeof siteConfig;
